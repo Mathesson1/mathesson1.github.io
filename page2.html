@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><title>Page 2</title>
+  <script>
+    if (sessionStorage.getItem('acces2') !== 'ok') location.replace('index.html');
+  </script>
+</head>
+<body>
+  <h1>Page 2</h1>
+  <input id="code" placeholder="Entrez le code">
+  <button onclick="verifier()">Valider</button>
+  <p id="msg"></p>
+  <script>
+    function verifier() {
+      if (document.getElementById('code').value === 'CODE2') {
+        sessionStorage.setItem('acces3', 'ok');
+        location.href = 'page3.html';
+      } else {
+        document.getElementById('msg').textContent = 'Code incorrect';
+      }
+    }
+  </script>
+</body>
+</html>
