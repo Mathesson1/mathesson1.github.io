@@ -1,13 +1,179 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8"><title>Page 3</title>
-  <script>
-    if (sessionStorage.getItem('acces3') !== 'ok') location.replace('index.html');
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le cryptex du zodiaque · La Route Fantasque Perdue de Prague</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ambre:#e0942f;--or:#f2c66d;--papier:#ead2a4;--encre:#3b1f12;--h:clamp(44px,11vw,64px);--w:clamp(54px,14vw,84px);
+  --laiton:linear-gradient(#5a3008,#c98a2c 22%,#f6dc92 48%,#c98a2c 74%,#5a3008)}
+*{box-sizing:border-box;margin:0}
+
+.cryptex{display:flex;align-items:center;margin-top:.5rem;filter:drop-shadow(0 1.2rem 1.6rem #000c)}
+.cap{width:clamp(38px,9vw,60px);height:calc(var(--h)*2.5);border-radius:14px;background:var(--laiton);border:2px solid #4a2a08;position:relative;transition:transform 1.2s cubic-bezier(.3,.7,.2,1);z-index:2}
+.cap::after{content:"";position:absolute;inset:18% 22%;border:2px solid #4a2a08aa;border-radius:50%}
+.cap.g{border-radius:30px 8px 8px 30px}.cap.d{border-radius:8px 30px 30px 8px}
+.rings{display:flex;gap:.25rem;padding:0 .35rem;position:relative;background:#2a1209;border-top:3px solid #4a2a08;border-bottom:3px solid #4a2a08}
+.lecture{position:absolute;left:0;right:0;top:50%;height:var(--h);transform:translateY(-50%);border-top:2px solid var(--or);border-bottom:2px solid var(--or);box-shadow:0 0 1rem #f2c66d55;pointer-events:none;z-index:3}
+.col{display:flex;flex-direction:column;align-items:center}
+.fl{width:var(--w);height:1.9rem;border:0;background:transparent;color:var(--or);font-size:1rem;cursor:pointer;opacity:.8}
+.fl:hover,.fl:focus-visible{opacity:1;text-shadow:0 0 .6rem var(--or);outline:none}
+.piste{width:var(--w);height:calc(var(--h)*3);perspective:620px;overflow:hidden;position:relative;cursor:ns-resize;touch-action:none;outline:none}
+.piste::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000d,#0000 32%,#0000 68%,#000d)}
+.piste:focus-visible{box-shadow:inset 0 0 0 2px var(--or)}
+.tambour{position:absolute;left:0;top:50%;margin-top:calc(var(--h)/-2);width:100%;height:var(--h);transform-style:preserve-3d;transition:transform .4s cubic-bezier(.3,.8,.3,1)}
+.face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;background:linear-gradient(90deg,#b07a24,#f0cf82 50%,#b07a24);border-block:1px solid #5a3008;
+  transform:rotateX(calc(var(--i)*-30deg)) translateZ(calc(var(--h)*1.866));
+  font:400 calc(var(--h)*.58) "Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Apple Symbols","DejaVu Sans",serif;color:var(--encre);text-shadow:0 1px 0 #fff6}
+.ouvert .cap.d{transform:translateX(clamp(30px,8vw,60px))}
+.ouvert .cap.g{transform:translateX(clamp(-30px,-8vw,-60px))}
+.ouvert .lecture{border-color:#fff1c4;box-shadow:0 0 1.6rem #f2c66d}
+
+:root{--encre:#3b1f12;--sang:#7a2e12;--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body{min-height:100vh;display:grid;place-items:center;padding:.7rem;font-family:Lora,Georgia,serif;color:var(--encre);background:radial-gradient(ellipse at 50% 40%,#4a2410,#1b0c07 80%)}
+/* Fond grimoire */
+.livre{position:relative;width:min(98vw,1400px);height:min(96vh,900px);display:grid;grid-template-columns:1fr 1fr;border:clamp(8px,1.6vmin,16px) solid #3a1a0c;border-radius:12px;background:#3a1a0c;box-shadow:0 0 0 2px #7a4a22,0 2rem 5rem #000e,inset 0 0 3rem #000a;overflow:hidden}
+.page{position:relative;overflow:hidden;background:radial-gradient(circle at 18% 82%,#8a5a2299 0 4%,transparent 14%),radial-gradient(circle at 85% 12%,#7a4a1a77 0 5%,transparent 16%),radial-gradient(ellipse at 50% 40%,#f3e2b6,#dcc18a 70%,#b8924f)}
+.page::before{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:multiply;opacity:.9;pointer-events:none}
+.page::after{content:"";position:absolute;top:0;bottom:0;width:22%;pointer-events:none}
+.page.g::after{right:0;background:linear-gradient(90deg,transparent,#3a1c0a66 70%,#150803cc)}
+.page.d::after{left:0;background:linear-gradient(270deg,transparent,#3a1c0a66 70%,#150803cc)}
+.page svg.dessin{position:absolute;inset:0;width:100%;height:100%;color:#5a3a1a;opacity:.5}
+.dessin text{fill:currentColor;font-family:'IM Fell English',Georgia,serif;font-style:italic}
+.num{position:absolute;bottom:2.2%;width:100%;text-align:center;font:italic .95rem 'IM Fell English',serif;opacity:.55;z-index:1}
+.cout{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #2a120666;z-index:2;pointer-events:none}
+/* Contenu posé sur le livre */
+.contenu{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;overflow:auto}
+.etiquette{text-align:center;padding:.9rem 1.8rem .8rem;background:var(--grain),linear-gradient(#f7e8bf,#e9d29b);background-blend-mode:multiply,normal;border:3px double #5a3a1a;outline:1px solid #5a3a1a66;outline-offset:4px;box-shadow:0 .6rem 1.6rem #000a;transform:rotate(-.8deg);position:relative}
+.etiquette::before,.etiquette::after{content:"";position:absolute;width:56px;height:18px;background:#d2b47a99;box-shadow:0 1px 2px #0003;top:-9px}
+.etiquette::before{left:-16px;transform:rotate(-35deg)}.etiquette::after{right:-16px;transform:rotate(35deg)}
+h1{font:400 clamp(1.6rem,4vw,2.5rem)/1.1 'IM Fell English',Georgia,serif;color:#4a1f0c;text-shadow:0 1px 0 #fff6}
+.legende{font:italic 1.05rem 'IM Fell English',Georgia,serif;color:var(--sang);margin-top:.2rem}
+.noms{font-style:italic;color:var(--encre);min-height:1.5rem;text-align:center;text-shadow:0 1px 0 #fff6}
+.parchemin{max-width:30rem;text-align:center;line-height:1.65;color:var(--encre);background:var(--grain),linear-gradient(#f7e8bf,#e9d29b);background-blend-mode:multiply,normal;border:3px double #5a3a1a;box-shadow:0 .6rem 1.6rem #000a;opacity:0;transform:translateY(-1rem) scale(.96);transition:all 1.2s .6s;pointer-events:none;height:0;padding:0 1.6rem;overflow:hidden;border-width:0}
+.parchemin h2{font:400 1.6rem 'IM Fell English',serif;color:var(--sang);margin-bottom:.4rem}
+.ouvert-page .parchemin{opacity:1;transform:none;pointer-events:auto;height:auto;padding:1.2rem 1.6rem;border-width:3px}
+.retour{color:var(--sang);font-size:.9rem;font-weight:600}
+@media (max-width:700px){.livre{grid-template-columns:1fr}.page.d,.e3,.e4{display:none}.page.g::after,.cout{display:none}}
+.dessin .t{fill:none;stroke:currentColor;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:trace 2.2s ease-out forwards;animation-delay:var(--d,0s)}
+.dessin .fade{opacity:0;animation:apparait 2.5s forwards;animation-delay:var(--d,0s)}
+@keyframes trace{to{stroke-dashoffset:0}}@keyframes apparait{to{opacity:.9}}
+.page svg.dessin{transition:color 1.5s,opacity 1.5s}
+.ouvert-page .page svg.dessin{color:#7a2e12;opacity:.85}
+@media (prefers-reduced-motion:reduce){.dessin .t{animation:none;stroke-dashoffset:0}.dessin .fade{animation:none;opacity:.9}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
 </head>
 <body>
-  <h1>Page 3 🎉</h1>
-  <p>Bravo, vous êtes arrivé au bout !</p>
+<main class="livre">
+  <section class="page g" aria-hidden="true">
+    <svg class="dessin" id="dg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice"><defs><path id="cp" d="M205 12a118 118 0 1 1 0 236a118 118 0 1 1 0-236"/></defs></svg><div class="num">— I —</div></section>
+  <section class="page d" aria-hidden="true">
+    <svg class="dessin" id="dd" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice"></svg><div class="num">— II —</div></section>
+  <div class="cout"></div>
+
+  <div class="contenu">
+    <header class="etiquette">
+      <h1>Le cryptex du zodiaque</h1>
+      <p class="legende">Quatre anneaux, douze signes</p>
+    </header>
+    <div class="cryptex" id="cryptex">
+      <div class="cap g"></div>
+      <div class="rings" id="rings"><div class="lecture"></div></div>
+      <div class="cap d"></div>
+    </div>
+    <p class="noms" id="noms"></p>
+    <section class="parchemin" id="parchemin" aria-live="polite">
+      <h2>Le cryptex s’ouvre</h2>
+      <p>À l’intérieur, un parchemin encore vierge : la suite de la route reste à écrire.</p>
+    </section>
+    <a class="retour" href="index.html">Retour à l’accueil</a>
+  </div>
+</main>
+
+<script>
+const SIGNES=[["Bélier","♈"],["Taureau","♉"],["Gémeaux","♊"],["Cancer","♋"],["Lion","♌"],["Vierge","♍"],["Balance","♎"],["Scorpion","♏"],["Sagittaire","♐"],["Capricorne","♑"],["Verseau","♒"],["Poissons","♓"]];
+const CODE=[2,4,7,0];
+const VS="\uFE0E", PAS=30;
+const ringsEl=document.getElementById('rings'), nomsEl=document.getElementById('noms');
+let fini=false, idx, ang;
+do{ idx=CODE.map(()=>Math.floor(Math.random()*12)) }while(idx.every((v,k)=>v===CODE[k]));
+ang=idx.map(v=>v*PAS);
+const tambours=[];
+
+CODE.forEach((_,k)=>{
+  const col=document.createElement('div'); col.className='col';
+  col.innerHTML=`<button class="fl" type="button" aria-label="Signe précédent">▲</button>
+    <div class="piste" tabindex="0" role="spinbutton" aria-label="Anneau ${k+1}"><div class="tambour">${
+      SIGNES.map((s,i)=>`<div class="face" style="--i:${i}">${s[1]+VS}</div>`).join('')}</div></div>
+    <button class="fl" type="button" aria-label="Signe suivant">▼</button>`;
+  ringsEl.appendChild(col);
+  const [haut,bas]=col.querySelectorAll('.fl'), piste=col.querySelector('.piste');
+  tambours[k]=col.querySelector('.tambour');
+  haut.onclick=()=>pas(k,-1); bas.onclick=()=>pas(k,1);
+  piste.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();pas(k,-1)}if(e.key==='ArrowDown'){e.preventDefault();pas(k,1)}});
+  let t0=0; piste.addEventListener('wheel',e=>{e.preventDefault();const n=Date.now();if(n-t0>110){t0=n;pas(k,e.deltaY>0?1:-1)}},{passive:false});
+  let y=null; // glisser à la souris ou au doigt
+  piste.addEventListener('pointerdown',e=>{y=e.clientY;piste.setPointerCapture(e.pointerId)});
+  piste.addEventListener('pointermove',e=>{if(y===null)return;const d=e.clientY-y,s=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--h'))||40;
+    const seuil=Math.max(22,Math.min(window.innerWidth*.11,64)*.55); if(Math.abs(d)>seuil){pas(k,d>0?-1:1);y=e.clientY}});
+  piste.addEventListener('pointerup',()=>y=null); piste.addEventListener('pointercancel',()=>y=null);
+  rendre(k);
+});
+
+function rendre(k){tambours[k].style.transform=`translateZ(calc(var(--h) * -1.866)) rotateX(${ang[k]}deg)`}
+function noms(){nomsEl.textContent=idx.map(v=>SIGNES[v][0]).join(' · ')}
+function pas(k,d){
+  if(fini)return;
+  ang[k]+=d*PAS; idx[k]=(idx[k]+d+12)%12; rendre(k); noms();
+  if(idx.every((v,i)=>v===CODE[i])){
+    fini=true;
+    document.getElementById('cryptex').classList.add('ouvert');
+    setTimeout(()=>document.body.classList.add('ouvert-page'),500);
+  }
+}
+noms();
+
+// Dessins d'alchimie qui se tracent peu à peu
+(function(){
+  const NS="http://www.w3.org/2000/svg", PAS=.2; let T=1;
+  const el=(g,tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);e.setAttribute('class','t');e.setAttribute('pathLength','1');T+=PAS;e.style.setProperty('--d',T.toFixed(2)+'s');g.appendChild(e);return e};
+  const f=v=>(+v).toFixed(1);
+  const pts=(cx,cy,r,n,o=-90)=>Array.from({length:n},(_,i)=>{const a=(o+i*360/n)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+  const P=(p,c=true)=>'M'+p.map(q=>f(q[0])+' '+f(q[1])).join('L')+(c?'Z':'');
+  const ring=(g,cx,cy,r)=>el(g,'circle',{cx:f(cx),cy:f(cy),r:f(r)});
+  const poly=(g,cx,cy,r,n,o)=>el(g,'path',{d:P(pts(cx,cy,r,n,o))});
+  const star=(g,cx,cy,r,n,k)=>{const p=pts(cx,cy,r,n),o=[];let i=0;do{o.push(p[i]);i=(i+k)%n}while(i!==0);return el(g,'path',{d:P(o)})};
+  const ticks=(g,cx,cy,r1,r2,n)=>el(g,'path',{d:Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n,c=Math.cos(a),s=Math.sin(a);return`M${f(cx+r1*c)} ${f(cy+r1*s)}L${f(cx+r2*c)} ${f(cy+r2*s)}`}).join('')});
+  const D={
+    A(g,x,y,r){ring(g,x,y,r);ring(g,x,y,r*.88);ring(g,x,y,r*.5);poly(g,x,y,r*.88,3,-90);poly(g,x,y,r*.88,3,90);pts(x,y,r*.88,6).forEach(p=>ring(g,p[0],p[1],r*.06));ring(g,x,y,r*.16)},
+    B(g,x,y,r){ring(g,x,y,r);ring(g,x,y,r*.9);ticks(g,x,y,r*.9,r,24);poly(g,x,y,r*.9,4,-90);poly(g,x,y,r*.9,4,-45);ring(g,x,y,r*.52);poly(g,x,y,r*.52,3,-90);ring(g,x,y,r*.1)},
+    C(g,x,y,r){ring(g,x,y,r);ring(g,x,y,r*.94);star(g,x,y,r*.9,5,2);ring(g,x,y,r*.36);pts(x,y,r*.9,5).forEach(p=>ring(g,p[0],p[1],r*.07));ticks(g,x,y,r*.94,r,40)},
+    F(g,x,y,r){ring(g,x,y,r);ring(g,x,y,r*.9);star(g,x,y,r*.88,7,3);poly(g,x,y,r*.4,7,-90);ring(g,x,y,r*.14);ticks(g,x,y,r*.9,r,28)},
+    E(g,x,y,r){const a=Math.PI/9,sx=x+r*Math.cos(a),sy=y+r*Math.sin(a),ex=x+r*Math.cos(-a),ey=y+r*Math.sin(-a);
+      el(g,'path',{d:`M${f(sx)} ${f(sy)}A${f(r)} ${f(r)} 0 1 1 ${f(ex)} ${f(ey)}`});ring(g,sx,sy,r*.2);ring(g,x,y,r*.62);
+      el(g,'path',{d:`M${f(ex)} ${f(ey)}q${f(r*.25)} ${f(-r*.2)} ${f(r*.4)} ${f(r*.05)}`})},
+    S(g,x,y,r){ring(g,x,y,r);ring(g,x,y,r*.2);ticks(g,x,y,r*1.25,r*1.75,14)},
+    M(g,x,y,r){el(g,'path',{d:`M${f(x)} ${f(y-r)}A${f(r)} ${f(r)} 0 0 0 ${f(x)} ${f(y+r)}A${f(r*1.4)} ${f(r*1.4)} 0 0 1 ${f(x)} ${f(y-r)}Z`})}
+  };
+  // petits signes : feu, eau, terre, air / soufre, sel, mercure
+  const tri=(g,x,y,s,up,bar)=>{const t=up?[[x,y-s],[x+.87*s,y+.5*s],[x-.87*s,y+.5*s]]:[[x,y+s],[x+.87*s,y-.5*s],[x-.87*s,y-.5*s]];
+    el(g,'path',{d:P(t)+(bar?`M${f(x-.55*s)} ${f(y+(up?.1:-.1)*s)}H${f(x+.55*s)}`:'')})};
+  const soufre=(g,x,y,s)=>el(g,'path',{d:P([[x,y-s],[x+.87*s,y+.5*s],[x-.87*s,y+.5*s]])+`M${f(x)} ${f(y+.5*s)}V${f(y+1.8*s)}M${f(x-.5*s)} ${f(y+1.15*s)}H${f(x+.5*s)}`});
+  const sel=(g,x,y,s)=>{ring(g,x,y,s);el(g,'path',{d:`M${f(x-s)} ${f(y)}H${f(x+s)}`})};
+  const mercure=(g,x,y,s)=>{ring(g,x,y,s*.7);el(g,'path',{d:`M${f(x-.7*s)} ${f(y-1.4*s)}A${f(.8*s)} ${f(.8*s)} 0 0 0 ${f(x+.7*s)} ${f(y-1.4*s)}M${f(x)} ${f(y+.7*s)}V${f(y+1.9*s)}M${f(x-.45*s)} ${f(y+1.3*s)}H${f(x+.45*s)}`})};
+
+  const L=document.getElementById('dg'), R=document.getElementById('dd');
+  const plan=[[L,'A',205,130,105],[R,'F',200,140,98],[L,'B',100,440,82],[R,'C',95,445,78],[L,'C',305,455,66],[R,'B',305,445,70],
+              [L,'E',340,300,34],[R,'E',60,260,34],[L,'S',62,262,20],[R,'M',340,265,26],[L,'E',60,50,28],[R,'S',350,45,18]];
+  plan.forEach(([g,t,x,y,r])=>{D[t](g,x,y,r);
+    if(g===L&&t==='A'){const tx=document.createElementNS(NS,'text'),tp=document.createElementNS(NS,'textPath');tp.setAttribute('href','#cp');tp.textContent='SOLVE ET COAGULA · AURUM NOSTRUM · PRIMA MATERIA · LAPIS · ';tx.setAttribute('font-size','12');tx.setAttribute('letter-spacing','3');tx.setAttribute('class','fade');tx.style.setProperty('--d',(T+.5)+'s');tx.setAttribute('transform','translate(0 0)');tx.appendChild(tp);g.appendChild(tx)}});
+  [[true,false],[false,false],[false,true],[true,true]].forEach(([up,bar],i)=>tri(L,28,170+i*50,13,up,bar));
+  soufre(R,355,110,12);sel(R,355,185,13);mercure(R,355,250,12);
+  [[L,'Prima materia, sol et luna coniuncti,',478],[L,'in ovo philosophorum latet ignis arcanus.',500],[R,'Ignis et aqua, terra et aer :',520],[R,'quatuor elementa, unum opus.',542]].forEach(([g,txt,y])=>{
+    const t=document.createElementNS(NS,'text');t.setAttribute('x',48);t.setAttribute('y',y);t.setAttribute('font-size','14');t.setAttribute('class','fade');T+=.3;t.style.setProperty('--d',T+'s');t.textContent=txt;g.appendChild(t)});
+})();
+</script>
 </body>
 </html>
