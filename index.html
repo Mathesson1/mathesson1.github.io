@@ -36,6 +36,9 @@ h1 em{display:block;font-size:.5em;margin:.35em 0 .15em;color:var(--papier);opac
 .bouton:focus-visible{outline:3px solid var(--papier);outline-offset:4px}
 .note{margin-top:.9rem;font-style:italic;font-size:.9rem;opacity:.7}
 
+nav.acces{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.1rem;padding-top:1rem;border-top:1px solid #e0942f55;width:100%}
+nav.acces a{color:var(--papier);text-decoration:none;font-size:.85rem;border:1px solid #e0942f88;border-radius:999px;padding:.4rem .9rem;transition:all .2s}
+nav.acces a:hover,nav.acces a:focus-visible{color:var(--or);border-color:var(--or);background:#7a2e1255;outline:none}
 @media (max-width:700px){.tuile{width:calc(var(--w)*1.35vmax)}}
 </style>
 </head>
@@ -116,6 +119,11 @@ h1 em{display:block;font-size:.5em;margin:.35em 0 .15em;color:var(--papier);opac
   <div class="filet"></div>
   <a class="bouton" href="page2.html">Entrer dans la route</a>
   <p class="note">Praha, la ville aux cent clochers</p>
+  <nav class="acces" aria-label="Accès direct aux pages">
+    <a href="index.html" aria-current="page">Accueil</a>
+    <a href="page2.html">Page 2 · Les cercles</a>
+    <a href="page3.html">Page 3 · Le cryptex</a>
+  </nav>
  </div>
 </main>
 </body>
